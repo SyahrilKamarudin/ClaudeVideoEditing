@@ -65,13 +65,17 @@ npx hyperframes render -o ../../Edited/02-invoice.mp4
 
 ## Voiceover
 
-Keputusan suara **belum muktamad**. Default sementara:
+**Muktamad: ElevenLabs, suara clone Ril** ("Coach Ril (clone)", voice_id `N9wZ6aTA2YOZTAU47ZxH`), model `eleven_multilingual_v2`, `language_code=ms`, stability 0.5, similarity 0.85, style 0.2. Pakej Starter.
 
 ```bash
-edge-tts --voice ms-MY-OsmanNeural --rate=+8% --file vo.txt --write-media assets/voice/02-invoice.mp3
+# satu baris = satu scene; keluar s1.mp3, s2.mp3, ... + words.json (timing perkataan)
+python3 videos/02-invoice/tools/make_vo.py assets/voice/0X-nama.txt <outdir>
 ```
 
-Pilihan lain: `ms-MY-YasminNeural` (perempuan), atau ElevenLabs (clone suara Ril). Kalau Ril tukar keputusan, kemas kini bahagian ni.
+- API key ElevenLabs disimpan sebagai network secret environment (`api.elevenlabs.io`, header `xi-api-key`). Jangan letak key dalam kod, `.env` yang di-commit, atau chat.
+- Skrip VO tulis gaya **santai macam Ril cakap** (je, tau, kat, still), tapi kekal "anda".
+- Suara Ril laju: tiap scene VO mula 0.15s selepas scene bermula, dan scene perlu cukup panjang untuk footage (bukan ikut VO semata-mata).
+- Sandaran percuma: `edge-tts --voice ms-MY-OsmanNeural --rate=+8%` (bunyi formal).
 
 ## Peraturan
 

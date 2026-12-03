@@ -15,37 +15,39 @@ LIGHT, DARK = "#F6F8F3", "#0F1A14"
 
 # scene id, start, duration, background
 SCENES = [
-    ("s1", 0.0, 3.1, "dark"),
-    ("s2", 3.1, 7.4, "light"),
-    ("s3", 10.5, 3.9, "dark"),
-    ("s4", 14.4, 3.8, "light"),
-    ("s5", 18.2, 4.6, "dark"),
-    ("s6", 22.8, 5.5, "light"),
-    ("s7", 28.3, 7.5, "dark"),
-    ("s8", 35.8, 7.4, "green"),
+    ("s1", 0.0, 2.4, "dark"),
+    ("s2", 2.4, 5.8, "light"),
+    ("s3", 8.2, 3.0, "dark"),
+    ("s4", 11.2, 3.2, "light"),
+    ("s5", 14.4, 4.6, "dark"),
+    ("s6", 19.0, 3.6, "light"),
+    ("s7", 22.6, 5.2, "dark"),
+    ("s8", 27.8, 5.5, "green"),
 ]
-TOTAL = 43.2
+TOTAL = 33.3
+ST = {s[0]: s[1] for s in SCENES}
+# VO line N starts at its scene start + 0.15 s (s1 at 0.0); see tools/make_vo.py
 
 # Headline lines per scene: list of lines, each a list of (word, time, is_keyword)
 # Times are local to the scene and come from the VO word boundaries (assets/voice/words.json).
 HEAD = {
-    "s1": [[("Jangan", 0.0, 0), ("buat", 0.43, 0), ("invoice", 0.63, 1)], [("dari", 1.3, 0), ("kosong!", 1.49, 0)]],
-    "s2": [[("Taip", 1.0, 0), ("semula?", 1.24, 1)], [("Buang", 5.67, 0), ("masa!", 5.94, 1)]],
-    "s3": [[("Pergi", 1.4, 0), ("ke", 1.65, 0), ("menu", 1.77, 0)], [("Invoice", 2.02, 1)]],
-    "s4": [[("Pilih", 0.1, 0)], [("quotation", 0.36, 1), ("anda", 1.32, 0)]],
-    "s5": [[("Tekan", 0.1, 0)], [("Convert&nbsp;to&nbsp;Invoice", 0.65, 1)]],
-    "s6": [[("Semua", 0.1, 0), ("auto", 1.76, 1), ("masuk", 2.01, 0)]],
-    "s7": [[("Nak", 0.1, 0), ("hantar?", 0.3, 0)], [("Download", 1.61, 0), ("PDF", 2.03, 1), ("&", 2.67, 0), ("share", 2.99, 0)]],
-    "s8": [[("Komen", 4.54, 0), ("POKET", 4.88, 1)], [("dekat", 5.15, 0), ("bawah!", 5.43, 0)]],
+    "s1": [[("Jangan", 0.0, 0), ("buat", 0.6, 0), ("invoice", 0.78, 1)], [("dari", 1.1, 0), ("kosong!", 1.29, 0)]],
+    "s2": [[("Taip", 1.37, 0), ("semula?", 1.64, 1)], [("Buang", 4.23, 0), ("masa!", 4.45, 1)]],
+    "s3": [[("Pergi", 1.32, 0), ("menu", 1.6, 0)], [("Invoice", 1.86, 1)]],
+    "s4": [[("Pilih", 0.15, 0)], [("quotation", 0.44, 1), ("anda", 1.12, 0)]],
+    "s5": [[("Tekan", 0.15, 0)], [("Convert&nbsp;to&nbsp;Invoice", 0.76, 1)]],
+    "s6": [[("Semua", 0.15, 0), ("auto", 1.79, 1), ("masuk", 2.02, 0)]],
+    "s7": [[("Nak", 0.15, 0), ("hantar?", 0.38, 0)], [("Download", 0.84, 0), ("PDF", 1.22, 1), ("&", 1.68, 0), ("share", 1.97, 0)]],
+    "s8": [[("Komen", 2.3, 0), ("POKET", 2.68, 1)], [("kat", 3.16, 0), ("bawah!", 3.34, 0)]],
 }
 
 # Footage per scene: (file, scene-local start, duration, badge number)
 FOOT = {
-    "s3": ("menu", 0.0, 3.9, 1),
-    "s4": ("quote", 0.0, 3.8, 2),
+    "s3": ("menu", 0.0, 3.0, 1),
+    "s4": ("quote", 0.0, 3.2, 2),
     "s5": ("convert", 0.0, 4.6, 3),
-    "s6": ("docs", 0.0, 5.5, None),
-    "s7": ("pdf", 0.0, 4.5, None),
+    "s6": ("docs", 0.0, 3.6, None),
+    "s7": ("pdf", 0.0, 2.8, None),
 }
 
 # Phone geometry (screen shows cropped footage 592x1144)
@@ -179,8 +181,8 @@ def scene_body(sid, kind, dur):
         js.append(f'tl.fromTo("#s1-phone",{{opacity:1,scale:0.92,y:20}},{{opacity:1,scale:1,y:0,duration:0.45,ease:"back.out(1.6)"}},0);')
         js.append('tl.fromTo("#s1-doc",{opacity:1,y:20},{opacity:1,y:0,duration:0.4,ease:"power2.out"},0.15);')
         js.append('tl.fromTo("#s1-cap",{opacity:0},{opacity:1,duration:0.3},0.4);')
-        js.append('tl.fromTo("#s1-x",{opacity:0,scale:2.2,rotation:-20},{opacity:1,scale:1,rotation:0,duration:0.35,ease:"back.out(2)"},1.49);')
-        js.append('tl.fromTo("#s1-phone",{x:0},{x:-10,duration:0.05,yoyo:true,repeat:5,ease:"none"},1.6);')
+        js.append('tl.fromTo("#s1-x",{opacity:0,scale:2.2,rotation:-20},{opacity:1,scale:1,rotation:0,duration:0.35,ease:"back.out(2)"},1.29);')
+        js.append('tl.fromTo("#s1-phone",{x:0},{x:-10,duration:0.05,yoyo:true,repeat:5,ease:"none"},1.4);')
         js.append(sparkle_js(sid, dur))
 
     elif sid == "s2":
@@ -196,14 +198,14 @@ def scene_body(sid, kind, dur):
         body.append('<div id="s2-typing" class="typing">Nama pelanggan... alamat... item... harga...<span class="cur">|</span></div>')
         for i in range(6):
             rot = [-8, 6, -3, 9, -6, 4][i]
-            js.append(f'tl.fromTo("#s2-p{i}",{{opacity:0,y:-500,rotation:{rot * 3}}},{{opacity:1,y:{-i * 18},rotation:{rot},duration:0.45,ease:"power2.in"}},{0.15 + i * 0.55:.2f});')
-        js.append('tl.fromTo("#s2-typing",{opacity:0},{opacity:1,duration:0.3},0.4);')
-        js.append('tl.fromTo("#s2-typing",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:3.2,ease:"none"},0.4);')
-        js.append('tl.to("#s2-typing",{opacity:0,duration:0.3},4.9);')
-        js.append('tl.fromTo("#s2-clock",{opacity:0,scale:0.4},{opacity:1,scale:1,duration:0.45,ease:"back.out(2)"},5.2);')
-        js.append('tl.fromTo("#s2-mh",{rotation:0},{rotation:1080,svgOrigin:"100 100",duration:2.0,ease:"power1.in"},5.3);')
-        js.append('tl.fromTo("#s2-hh",{rotation:0},{rotation:90,svgOrigin:"100 100",duration:2.0,ease:"power1.in"},5.3);')
-        js.append('tl.fromTo("#s2-stack",{x:0},{x:8,duration:0.06,yoyo:true,repeat:7,ease:"none"},5.67);')
+            js.append(f'tl.fromTo("#s2-p{i}",{{opacity:0,y:-500,rotation:{rot * 3}}},{{opacity:1,y:{-i * 18},rotation:{rot},duration:0.45,ease:"power2.in"}},{0.15 + i * 0.42:.2f});')
+        js.append('tl.fromTo("#s2-typing",{opacity:0},{opacity:1,duration:0.3},0.3);')
+        js.append('tl.fromTo("#s2-typing",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:2.6,ease:"none"},0.3);')
+        js.append('tl.to("#s2-typing",{opacity:0,duration:0.3},3.4);')
+        js.append('tl.fromTo("#s2-clock",{opacity:0,scale:0.4},{opacity:1,scale:1,duration:0.45,ease:"back.out(2)"},3.75);')
+        js.append('tl.fromTo("#s2-mh",{rotation:0},{rotation:1080,svgOrigin:"100 100",duration:1.8,ease:"power1.in"},3.85);')
+        js.append('tl.fromTo("#s2-hh",{rotation:0},{rotation:90,svgOrigin:"100 100",duration:1.8,ease:"power1.in"},3.85);')
+        js.append('tl.fromTo("#s2-stack",{x:0},{x:8,duration:0.06,yoyo:true,repeat:7,ease:"none"},4.23);')
 
     elif sid in FOOT:
         foot = FOOT[sid]
@@ -223,8 +225,8 @@ def scene_body(sid, kind, dur):
             js.append(f'tl.fromTo("#{sid}-badge",{{opacity:0,scale:0}},{{opacity:1,scale:1,duration:0.45,ease:"back.out(2.5)"}},0.25);')
         js.append(sparkle_js(sid, dur))
         if sid == "s3":
-            js.append('tl.fromTo("#s3-ring",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.3,ease:"power2.out"},2.0);')
-            js.append('tl.to("#s3-ring",{scale:1.12,duration:0.35,yoyo:true,repeat:3,ease:"sine.inOut"},2.3);')
+            js.append('tl.fromTo("#s3-ring",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.3,ease:"power2.out"},1.86);')
+            js.append('tl.to("#s3-ring",{scale:1.12,duration:0.3,yoyo:true,repeat:1,ease:"sine.inOut"},2.2);')
         if sid == "s5":
             ox, oy = fp(296, 269)
             js.append(f'tl.fromTo("#s5-phone",{{scale:1,transformOrigin:"{ox:.0f}px {oy:.0f}px"}},{{scale:1.3,duration:0.5,ease:"power3.inOut"}},0.35);')
@@ -235,9 +237,9 @@ def scene_body(sid, kind, dur):
             js.append('tl.fromTo("#s5-done",{opacity:0,scale:0.5},{opacity:1,scale:1,duration:0.4,ease:"back.out(2.5)"},4.1);')
             body.append('<div id="s5-done" class="donepill">&#10003; Invoice siap!</div>')
         if sid == "s6":
-            js.append('tl.fromTo("#s6-ring",{opacity:0},{opacity:1,duration:0.3},1.7);')
-            js.append('tl.to("#s6-ring",{scale:1.05,duration:0.4,yoyo:true,repeat:3,ease:"sine.inOut"},2.0);')
-            js.append('tl.fromTo("#s6-tag",{opacity:0,x:-30},{opacity:1,x:0,duration:0.35,ease:"power3.out"},2.1);')
+            js.append('tl.fromTo("#s6-ring",{opacity:0},{opacity:1,duration:0.3},1.5);')
+            js.append('tl.to("#s6-ring",{scale:1.05,duration:0.35,yoyo:true,repeat:1,ease:"sine.inOut"},1.85);')
+            js.append('tl.fromTo("#s6-tag",{opacity:0,x:-30},{opacity:1,x:0,duration:0.35,ease:"power3.out"},1.9);')
             body.append('<div id="s6-tag" class="sidetag">Tak payah<br><b>taip lagi</b></div>')
         if sid == "s7":
             items = ["Quotation", "Invoice", "Receipt"]
@@ -246,10 +248,10 @@ def scene_body(sid, kind, dur):
                 card.append(f'<div class="crow"><span id="s7-c{i}" class="tick">&#10003;</span><span>{it}</span></div>')
             card.append("</div>")
             body.append("".join(card))
-            js.append('tl.to("#s7-phone",{opacity:0,y:30,duration:0.35,ease:"power2.in"},4.3);')
-            js.append('tl.fromTo("#s7-card",{opacity:0,y:60,scale:0.9},{opacity:1,y:0,scale:1,duration:0.5,ease:"back.out(1.6)"},4.45);')
+            js.append('tl.to("#s7-phone",{opacity:0,y:30,duration:0.3,ease:"power2.in"},2.45);')
+            js.append('tl.fromTo("#s7-card",{opacity:0,y:60,scale:0.9},{opacity:1,y:0,scale:1,duration:0.5,ease:"back.out(1.6)"},2.6);')
             for i in range(3):
-                js.append(f'tl.fromTo("#s7-c{i}",{{opacity:0,scale:0}},{{opacity:1,scale:1,duration:0.3,ease:"back.out(3)"}},{4.7 + i * 0.45:.2f});')
+                js.append(f'tl.fromTo("#s7-c{i}",{{opacity:0,scale:0}},{{opacity:1,scale:1,duration:0.3,ease:"back.out(3)"}},{2.85 + i * 0.35:.2f});')
 
     elif sid == "s8":
         body.append('<div id="s8-pill" class="pill">Boleh mula <b>percuma</b> untuk bisnes kecil</div>')
@@ -264,16 +266,16 @@ def scene_body(sid, kind, dur):
         )
         body.append(hearts)
         body.append('<div id="s8-url" class="url">poketbisnes.com</div>')
-        js.append('tl.fromTo("#s8-pill",{opacity:0,y:30},{opacity:1,y:0,duration:0.4,ease:"power3.out"},0.1);')
-        js.append('tl.fromTo("#s8-card",{opacity:0,y:80,scale:0.92},{opacity:1,y:0,scale:1,duration:0.5,ease:"back.out(1.5)"},0.6);')
-        js.append('tl.fromTo("#s8-ask",{opacity:0,scale:0.7},{opacity:1,scale:1,duration:0.35,ease:"back.out(2)"},3.1);')
-        js.append('tl.to("#s8-pill",{opacity:0.0,y:-20,duration:0.3},4.3);')
-        js.append('tl.to("#s8-ask",{opacity:0,duration:0.3},4.3);')
+        js.append('tl.fromTo("#s8-pill",{opacity:0,y:30},{opacity:1,y:0,duration:0.4,ease:"power3.out"},0.15);')
+        js.append('tl.fromTo("#s8-card",{opacity:0,y:80,scale:0.92},{opacity:1,y:0,scale:1,duration:0.5,ease:"back.out(1.5)"},0.5);')
+        js.append('tl.fromTo("#s8-ask",{opacity:0,scale:0.7},{opacity:1,scale:1,duration:0.35,ease:"back.out(2)"},1.72);')
+        js.append('tl.to("#s8-pill",{opacity:0.0,y:-20,duration:0.25},2.1);')
+        js.append('tl.to("#s8-ask",{opacity:0,duration:0.25},2.1);')
         for i in range(5):
-            js.append(f'tl.fromTo("#s8-l{i}",{{opacity:0}},{{opacity:1,duration:0.01}},{4.88 + i * 0.1:.2f});')
-        js.append('tl.fromTo("#s8-cur",{opacity:1},{opacity:0,duration:0.25,yoyo:true,repeat:11,ease:"steps(1)"},0.6);')
+            js.append(f'tl.fromTo("#s8-l{i}",{{opacity:0}},{{opacity:1,duration:0.01}},{2.68 + i * 0.08:.2f});')
+        js.append('tl.fromTo("#s8-cur",{opacity:1},{opacity:0,duration:0.25,yoyo:true,repeat:7,ease:"steps(1)"},0.6);')
         for i in range(4):
-            st = 5.6 + i * 0.3
+            st = 3.2 + i * 0.3
             js.append(f'tl.fromTo("#s8-h{i}",{{opacity:0,y:0,scale:0.5}},{{opacity:1,y:-60,scale:1,duration:0.3,ease:"back.out(2)"}},{st:.2f});')
             js.append(f'tl.to("#s8-h{i}",{{opacity:0,y:-380,x:{[-30, 25, -10, 40][i]},duration:1.2,ease:"power1.out"}},{st + 0.3:.2f});')
         js.append('tl.fromTo("#s8-url",{opacity:0},{opacity:1,duration:0.4},0.8);')
@@ -389,12 +391,12 @@ def sfx_events():
         if FOOT.get(sid, (0, 0, 0, None))[3]:
             ev.append(("pop", st + 0.25, 0.3))
     ev += [
-        ("pop", 1.49, 0.5),  # red X on blank invoice (s1)
-        ("click", 18.2 + 0.8, 0.8),  # tap Convert to Invoice
-        ("chime", 18.2 + 4.1, 0.45),  # invoice created
-        ("pop", 28.3 + 4.7, 0.3), ("pop", 28.3 + 5.15, 0.3), ("pop", 28.3 + 5.6, 0.3),  # ticks
-        ("key-press", 35.8 + 4.88, 0.5), ("key-press", 35.8 + 5.08, 0.5), ("key-press", 35.8 + 5.28, 0.5),
-        ("sparkle", 35.8 + 5.6, 0.35),
+        ("pop", 1.29, 0.5),  # red X on blank invoice (s1)
+        ("click", ST["s5"] + 0.8, 0.8),  # tap Convert to Invoice
+        ("chime", ST["s5"] + 4.1, 0.45),  # invoice created
+        ("pop", ST["s7"] + 2.85, 0.3), ("pop", ST["s7"] + 3.2, 0.3), ("pop", ST["s7"] + 3.55, 0.3),  # ticks
+        ("key-press", ST["s8"] + 2.68, 0.5), ("key-press", ST["s8"] + 2.84, 0.5), ("key-press", ST["s8"] + 3.0, 0.5),
+        ("sparkle", ST["s8"] + 3.2, 0.35),
     ]
     ev.sort(key=lambda e: e[1])
     return ev
