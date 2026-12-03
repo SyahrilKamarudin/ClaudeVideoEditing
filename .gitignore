@@ -13,3 +13,5 @@ Poket Bisnes/videos/*/assets/sfx/
 !Poket Bisnes/Reference/*.mp4
 # Local secrets written by `elevenlabs onboard`
 /.env
+Poket Bisnes/assets/voice/raw/*.m4a
+Poket Bisnes/assets/voice/raw/*.wav
