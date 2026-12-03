@@ -20,7 +20,7 @@
 11. **Upload audio** dalam chat (atau `assets/voice/raw/`).
 
 ## Fasa 4: Edit (Claude buat sepenuhnya)
-12. Bersihkan audio dan transkrip setiap perkataan guna tool percuma (Whisper, FFmpeg), buang, take salah / "aa" / senyap panjang.
+12. Bersihkan audio dan transkrip setiap perkataan guna tool percuma (Whisper, FFmpeg). Buang take salah, "aa" dan senyap panjang.
 13. Potong footage ikut ayat, crop status bar, **blur data sensitif**.
 14. Bina scene HyperFrames: teks keluar ikut perkataan, mockup phone, highlight butang, SFX, CTA.
 15. Check, snapshot, render 1080x1920 ke `Edited/`.
