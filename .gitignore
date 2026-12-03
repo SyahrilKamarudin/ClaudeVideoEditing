@@ -15,3 +15,4 @@ Poket Bisnes/videos/*/assets/sfx/
 /.env
 Poket Bisnes/assets/voice/raw/*.m4a
 Poket Bisnes/assets/voice/raw/*.wav
+__pycache__/
