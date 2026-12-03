@@ -1,6 +1,6 @@
 # Fail besar duduk dalam OneDrive je (rujuk Poket Bisnes/CLAUDE.md)
 Poket Bisnes/Edited/
-Poket Bisnes/assets/voice/*.mp3
+Poket Bisnes/assets/voice/**/*.mp3
 Poket Bisnes/assets/music/
 Poket Bisnes/assets/sfx/
 Poket Bisnes/videos/*/assets/media/
