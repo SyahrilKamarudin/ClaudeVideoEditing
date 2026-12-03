@@ -1,0 +1,10 @@
+Satu apps ni boleh ganti buku 555, Excel, dan template invoice anda. Jom tengok.
+Pertama, rekod cashflow. Tekan butang tambah, pilih Income, Fixed Cost atau Variable Cost. Siap.
+Customer belum bayar? Masuk Debtor. Berhutang dengan supplier? Masuk Creditor. Stok pun boleh track sekali.
+Kedua, invoice. Dah ada quotation? Tekan je Convert to Invoice. Info customer terus masuk, tak payah taip semula.
+Nak hantar? Download PDF atau share terus. Resit pun sama.
+Ketiga, laporan. Buka Report, untung bersih bulan ni terus keluar.
+Tab Ikut Kategori tunjuk jualan paling banyak dari mana, kos paling banyak habis ke mana. P&L pun boleh download jadi PDF.
+Keempat, ni bukan apps Play Store, tapi boleh duduk kat homescreen. Buka kat Chrome, tekan tiga titik, pilih Add to home screen.
+Lepas ni sekali tekan je, terus masuk.
+Bisnes kecil boleh mula percuma tau. Nak link? Komen POKET kat bawah!
