@@ -1,110 +1,87 @@
 # Caption TikTok: Klip Kelas ChatGPT (Klinik Bisnes)
 
-Semua video tutup dengan CTA: Klinik Bisnes percuma setiap Selasa, 9:00 hingga 10:30 malam, join group WhatsApp (link di bio).
-Hashtag teras (guna setiap kali): #klinikbisnes #coachsyahril #speedofis99 #chatgpt #aiuntukbisnes
+Format setiap caption: hook dengan keyword, isi ringkas, CTA Klinik Bisnes, 5 hashtag (#CoachSyahril #KlinikBisnes + 3 ikut topik).
 
 ---
 
-## k01 arena.ai (1:38)
-Pening tengok banyak sangat AI? ChatGPT, Gemini, Claude... mana satu paling bagus? 🤯
-
-Pergi arena.ai dulu. Pilih apa nak buat (gambar, teks, video) dan terus nampak AI nombor satu untuk kerja tu. Percuma je nak tengok.
-
+## k01 arena.ai
+Pening nak pilih AI mana satu? ChatGPT, Gemini atau Claude? 🤯
+Buka arena.ai, pilih kerja anda (teks, gambar, video) dan terus nampak AI terbaik untuk kerja tu.
 Nak belajar AI untuk bisnes setiap minggu? Join Klinik Bisnes PERCUMA, Selasa 9 malam. Link group WhatsApp di bio 👆
 
-#klinikbisnes #coachsyahril #arenaai #chatgpt #gemini #aitools #aiuntukbisnes #usahawan #bisneskecil #fyp
+#CoachSyahril #KlinikBisnes #ArenaAI #AITools #AIUntukBisnes
 
-## k02 Kenapa jawapan ChatGPT tak sama (1:43)
-Anda dengan kawan tanya soalan sama, tapi jawapan ChatGPT lain? 🤔
-
-Sebab ChatGPT bukan copy paste. Dia generate guna model yang ramal perkataan seterusnya, dan setiap akaun ada memori sendiri. Sebab tu juga AI boleh salah.
-
+## k02 Kenapa jawapan ChatGPT tak sama
+Tanya soalan sama, tapi jawapan ChatGPT anda lain dengan kawan? 🤔
+ChatGPT ialah Generative AI. Dia ramal perkataan seterusnya, dan setiap akaun ada memory sendiri. Sebab tu jawapan berbeza, dan sebab tu juga AI boleh silap.
 Belajar guna AI dengan betul setiap minggu. Join Klinik Bisnes PERCUMA, link di bio 👆
 
-#klinikbisnes #coachsyahril #chatgpt #generativeai #belajarai #aiuntukbisnes #usahawan #tipsbisnes #fyp
+#CoachSyahril #KlinikBisnes #ChatGPT #GenerativeAI #BelajarAI
 
-## k03 AI pembantu, kita bos (1:38)
-Copy bulat-bulat ayat iklan dari AI? Orang baca pun tahu tu robot 🤖
-
-Golden rule: AI cuma pembantu. ANDA bos. Fakta kena double check, ayat kena ada roh anda sendiri.
-
+## k03 AI pembantu, anda bos
+Copy bulat-bulat ayat iklan dari ChatGPT? Pelanggan boleh rasa tu ayat robot 🤖
+Golden rule: AI = pembantu, ANDA = bos. Fakta kena double check, copywriting kena ada roh bisnes anda sendiri.
 Nak belajar guna AI tanpa hilang identiti bisnes? Klinik Bisnes PERCUMA setiap Selasa malam. Link di bio 👆
 
-#klinikbisnes #coachsyahril #copywriting #chatgpt #aiuntukbisnes #digitalmarketing #usahawan #iklanfacebook #fyp
+#CoachSyahril #KlinikBisnes #Copywriting #ChatGPT #DigitalMarketing
 
-## k04 Adakah AI akan ganti manusia (1:47)
-Adakah AI akan ganti kita? Jawapannya: YA, kalau kita tak ambil tahu 😬
-
-Dulu buat presentation 3 hari, sekarang 5 minit. Dulu edit video kena ada skill, sekarang bagi je file kat AI. Orang yang tahu AI akan ke depan.
-
+## k04 Adakah AI akan ganti manusia
+Adakah AI akan ganti kerja kita? Jawapannya: YA, kalau kita tak belajar AI 😬
+Dulu buat slide presentation 3 hari, sekarang 5 minit. Orang yang pandai guna AI akan ke depan.
 Jom upgrade skill AI setiap minggu. Klinik Bisnes PERCUMA, link di bio 👆
 
-#klinikbisnes #coachsyahril #aiganti #masadepan #chatgpt #claude #aiuntukbisnes #usahawan #fyp
+#CoachSyahril #KlinikBisnes #MasaDepanAI #SkillAI #Usahawan
 
-## k05 ChatGPT RM10 kat Shopee (1:58)
+## k05 ChatGPT RM10 kat Shopee
 Nampak ChatGPT Plus RM10 kat Shopee? Tengok ni dulu sebelum beli 🛑
+Itu shared account. Satu akaun dikongsi ramai orang, orang lain boleh nampak chat anda dan memory ChatGPT jadi bercampur. Kalau guna heavy untuk bisnes, langgan akaun sendiri.
+Nak tahu plan AI mana sesuai untuk bisnes anda? Join Klinik Bisnes PERCUMA, link di bio 👆
 
-Itu shared account. Satu akaun dikongsi ramai orang: orang lain boleh nampak chat anda, dan ChatGPT pening siapa tuan dia. Okey kalau guna sikit, tapi kalau heavy, beli sendiri.
+#CoachSyahril #KlinikBisnes #ChatGPTPlus #SharedAccount #TipsAI
 
-Nak tahu plan AI mana sesuai untuk bisnes? Join Klinik Bisnes PERCUMA, link di bio 👆
-
-#klinikbisnes #coachsyahril #chatgptplus #shopee #sharedaccount #chatgpt #tipsai #usahawan #fyp
-
-## k06 Temporary Chat (1:33)
-Jangan masukkan IC, akaun bank atau kad kredit dalam ChatGPT ❌
-
-Nak tanya benda peribadi (masalah rumah tangga, hal ofis)? Guna Temporary Chat: tak masuk history langsung.
-
+## k06 Temporary Chat
+Jangan sesekali masukkan nombor IC, akaun bank atau kad kredit dalam ChatGPT ❌
+Nak tanya benda peribadi? Guna Temporary Chat. Perbualan tak masuk history dan tak disimpan dalam memory.
 Lagi tips privasi AI setiap minggu dalam Klinik Bisnes PERCUMA. Link di bio 👆
 
-#klinikbisnes #coachsyahril #chatgpt #privasi #temporarychat #keselamatandata #tipsai #fyp
+#CoachSyahril #KlinikBisnes #TemporaryChat #PrivasiData #ChatGPTTips
 
-## k07 Custom Instructions (1:22)
-Nak ChatGPT cakap macam geng anda? 😎
-
-Settings > Personalization > Custom Instructions. Bagitahu gaya sembang, nama panggilan dan kerja anda. Lepas ni idea promosi pun ikut bisnes anda, bukan generic.
-
+## k07 Custom Instructions
+Nak ChatGPT sembang macam geng anda? 😎
+Pergi Settings > Personalization > Custom Instructions. Isi nama panggilan, gaya bahasa dan bisnes anda. Lepas ni idea promosi pun ikut bisnes anda, bukan jawapan generic.
 Belajar setting AI yang betul setiap minggu. Klinik Bisnes PERCUMA, Selasa 9 malam. Link di bio 👆
 
-#klinikbisnes #coachsyahril #chatgpt #custominstructions #chatgpttips #aiuntukbisnes #usahawan #fyp
+#CoachSyahril #KlinikBisnes #CustomInstructions #ChatGPTTips #AIUntukBisnes
 
-## k08 Pindah memory ke Gemini (1:50)
+## k08 Pindah memory ChatGPT ke Gemini
 Nak tukar dari ChatGPT ke Gemini? Jangan mula dari kosong 🔁
-
-Minta ChatGPT susun semua memory tentang anda, copy, paste dalam Instructions Gemini. Terus Gemini kenal anda.
-
+Suruh ChatGPT susun semua memory tentang anda, copy, kemudian paste dalam Instructions Gemini. Terus Gemini kenal anda dan bisnes anda.
 Tips AI macam ni setiap minggu dalam Klinik Bisnes PERCUMA. Link di bio 👆
 
-#klinikbisnes #coachsyahril #chatgpt #gemini #memory #aitips #aiuntukbisnes #fyp
+#CoachSyahril #KlinikBisnes #Gemini #ChatGPTMemory #TipsAI
 
-## k09 Partner latihan English (1:38)
-Malu cakap English sebab kawan gelak? 😅
-
-Guna Voice ChatGPT jadi sparring partner: suruh dia jadi instructor, sembang santai atau latihan temuduga. Takde siapa nak kutuk.
-
+## k09 Partner latihan English
+Malu cakap English sebab takut orang gelak? 😅
+Guna ChatGPT Voice sebagai partner latihan: jadikan dia instructor, kawan sembang santai atau penemuduga. Berlatih tanpa rasa malu.
 Lagi cara guna AI setiap minggu. Join Klinik Bisnes PERCUMA, link di bio 👆
 
-#klinikbisnes #coachsyahril #belajarenglish #chatgptvoice #speakenglish #chatgpt #tipsai #fyp
+#CoachSyahril #KlinikBisnes #BelajarEnglish #ChatGPTVoice #SpeakEnglish
 
-## k10 Formula prompt RTCF (1:53)
-Jawapan ChatGPT anda biasa-biasa je? Masalahnya cara tanya 👇
-
+## k10 Formula prompt RTCF
+Jawapan ChatGPT anda biasa-biasa je? Masalahnya pada prompt 👇
 Guna formula RTCF:
-R: Role (contoh: chef hotel 5 bintang)
-T: Task (apa nak dia buat)
-C: Context (untuk siapa, berapa orang)
-F: Format (jadual, PDF, slide)
+R = Role (contoh: chef hotel 5 bintang)
+T = Task (apa nak dia buat)
+C = Context (untuk siapa, berapa orang)
+F = Format (jadual, PDF, slide)
 + Tone (gaya bahasa)
-
 Save video ni! Kelas prompt penuh dalam Klinik Bisnes PERCUMA. Link di bio 👆
 
-#klinikbisnes #coachsyahril #prompt #chatgpt #formulaprompt #promptengineering #aiuntukbisnes #usahawan #fyp
+#CoachSyahril #KlinikBisnes #FormulaPrompt #PromptEngineering #ChatGPT
 
-## k11 ChatGPT Work edit fail (1:43)
-ChatGPT sekarang boleh buka folder anda dan edit fail terus 🤯
-
-Attach folder, suruh dia rename, standardize atau tulis semula. Satu folder bisnes = AI tahu logo, gambar dan semua detail tanpa anda ulang.
-
+## k11 ChatGPT Work edit fail
+ChatGPT sekarang boleh buka folder dan edit fail anda terus 🤯
+Attach folder, suruh dia rename fail, standardize format atau tulis semula dokumen. Satu folder bisnes, AI terus tahu logo, gambar dan semua detail tanpa anda ulang.
 Nak belajar AI agent untuk bisnes? Join Klinik Bisnes PERCUMA, link di bio 👆
 
-#klinikbisnes #coachsyahril #chatgpt #chatgptwork #aiagent #produktiviti #aiuntukbisnes #fyp
+#CoachSyahril #KlinikBisnes #ChatGPTWork #AIAgent #Produktiviti
