@@ -25,13 +25,13 @@ CTA = {  # Ril's recorded CTA takes: file, kept ranges (s), card lines
 }
 FIX = [  # Whisper -> on-screen spelling
     (r"\b(CET|Chat|chat|Cet|CHAT|check|Check) ?GPT\b", "ChatGPT"), (r"\bChatGPT\b", "ChatGPT"), (r"\bTumpan\b", "tuan puan"),
-    (r"\bKlinik Business\b", "Klinik Bisnes"), (r"\bklinik bisnis\b", "Klinik Bisnes"), (r"\bKlinik Bisnis\b", "Klinik Bisnes"),
+    (r"\bKlinik Business\b", "Klinik Bisnes"), (r"^Clinic$", "Klinik"), (r"^business$", "Bisnes"), (r"\bklinik bisnis\b", "Klinik Bisnes"), (r"\bKlinik Bisnis\b", "Klinik Bisnes"),
     (r"\bbisnen\b", "bisnes"), (r"\bSpeed ?Office\b", "Speedofis"), (r"\bKosyahri\b", "Coach Syahril"),
     (r"\bgrup\b", "group"), (r"\bleather box\b", "leaderboard"),
 ]
 
 
-WORD_FIX = {"check": "ChatGPT", "overworn": "overwhelmed", "Klas": "Kelas", "nomor": "nombor", "Nomor": "Nombor", "arena.ai": "arena.ai",
+WORD_FIX = {"overworn": "overwhelmed", "Klas": "Kelas", "nomor": "nombor", "Nomor": "Nombor", "arena.ai": "arena.ai",
             "yaitu": "iaitu", "Okay": "Okey", "okay": "okey", "prom": "prompt", "Prom": "Prompt"}
 
 
@@ -88,6 +88,29 @@ def plan(clip):
         else:
             merged.append(dict(w))
     ws = merged
+    # join multi-token mishearings: "check GPT" -> ChatGPT, "toh puan" -> tuan puan
+    GPTW = re.compile(r"^(G[BP]T|J[BP]T)([.,?!]*)$", re.I)
+    CHATW = {"check", "cet", "chat", "cik", "cek", "che", "ck"}
+    TUAN = {"tumpuan", "rompan", "pembuan", "tumpan", "tompan", "toban", "umpan", "rumpan", "mba", "pembuan,", "toh"}
+    out = []
+    for w in ws:
+        t = w["w"]
+        core = re.sub(r"[.,?!]+$", "", t)
+        tail = t[len(core):]
+        if out and GPTW.match(t) and re.sub(r"[.,?!]+$", "", out[-1]["w"]).lower() in CHATW | {"chatgpt"}:
+            out[-1]["w"] = "ChatGPT" + GPTW.match(t).group(2)
+            out[-1]["e"] = w["e"]
+            continue
+        if re.match(r"^(check|cet|chat|cik|ck)(gpt|gbt|jpt|jbt)$", core, re.I):
+            w = dict(w, w="ChatGPT" + tail)
+        if out and core.lower() in ("puan", "perempuan", "mba", "pan") and out[-1]["w"].lower() in ("toh", "tu"):
+            out[-1]["w"] = "tuan puan" + tail
+            out[-1]["e"] = w["e"]
+            continue
+        if core.lower() in TUAN - {"toh"}:
+            w = dict(w, w="tuan puan" + tail)
+        out.append(w)
+    ws = out
     fixes = clip.get("fix", {})
     for w in ws:
         t = fix_text(w["w"])
@@ -98,7 +121,10 @@ def plan(clip):
         if core in fixes:
             core = fixes[core]
         w["w"] = core + tail
-    ws = [w for w in ws if w["w"].strip()]
+    ws = [w for w in ws if re.sub(r"[.,?!\s]", "", w["w"])]  # drop empties and orphan punctuation
+    ws = [w for w in ws if not re.match(r"^h+a+h*[.,?!]*$", w["w"], re.I)]  # Haa / Haaaaa fillers
+    if ws:
+        ws[0]["w"] = ws[0]["w"][:1].upper() + ws[0]["w"][1:]
     groups, cur = [], []
     for i, w in enumerate(ws):
         cur.append(w)

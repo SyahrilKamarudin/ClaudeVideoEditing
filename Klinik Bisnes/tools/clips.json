@@ -9,7 +9,7 @@
     751.1
    ],
    [
-    753.5,
+    753.2,
     757.2
    ],
    [
@@ -21,7 +21,7 @@
     900.8
    ],
    [
-    950.8,
+    950.5,
     958.4
    ]
   ],
@@ -31,8 +31,305 @@
    "High": "",
    "air": "",
    "menda": "mendahului",
-   "hulu": "",
-   "Okey": "Okey"
+   "hulu": ""
+  }
+ },
+ {
+  "id": "k02-jawapan-tak-sama",
+  "hook": "Kenapa jawapan ChatGPT anda [tak sama] dengan kawan?",
+  "cta": "B",
+  "ranges": [
+   [
+    1202.7,
+    1223.6
+   ],
+   [
+    1224.4,
+    1234.6
+   ],
+   [
+    1240.4,
+    1262.8
+   ],
+   [
+    1272.5,
+    1284.2
+   ],
+   [
+    1303.1,
+    1320.3
+   ]
+  ],
+  "fix": {
+   "Last": "Large",
+   "perengan": "perenggan"
+  }
+ },
+ {
+  "id": "k03-ai-pembantu",
+  "hook": "Copy bulat-bulat dari AI? Iklan anda [hilang roh]",
+  "cta": "C",
+  "ranges": [
+   [
+    1662.1,
+    1681.0
+   ],
+   [
+    1698.2,
+    1757.0
+   ],
+   [
+    1760.8,
+    1765.3
+   ]
+  ],
+  "fix": {
+   "prom": "prompt"
+  }
+ },
+ {
+  "id": "k04-ai-ganti-manusia",
+  "hook": "Adakah AI akan [ganti] kita?",
+  "cta": "A",
+  "ranges": [
+   [
+    1766.8,
+    1790.4
+   ],
+   [
+    1792.2,
+    1831.0
+   ],
+   [
+    1831.8,
+    1860.2
+   ]
+  ],
+  "fix": {
+   "clinic": "Klinik",
+   "cloudair": "Claude",
+   "pembahalan": "kemahiran"
+  }
+ },
+ {
+  "id": "k05-chatgpt-shopee",
+  "hook": "Beli ChatGPT [RM10] kat Shopee? Tengok ni dulu",
+  "cta": "B",
+  "ranges": [
+   [
+    2281.4,
+    2309.1
+   ],
+   [
+    2310.8,
+    2363.8
+   ],
+   [
+    2425.2,
+    2442.4
+   ]
+  ],
+  "fix": {
+   "tait": "taip",
+   "ASRA": "",
+   "wati": "roti",
+   "toko": "tuan",
+   "bisnis": "bisnes",
+   "Cet": "ChatGPT",
+   "perempuan": "tuan puan"
+  }
+ },
+ {
+  "id": "k06-temporary-chat",
+  "hook": "Nak tanya benda peribadi? Guna [Temporary Chat]",
+  "cta": "C",
+  "ranges": [
+   [
+    2667.0,
+    2685.2
+   ],
+   [
+    2724.8,
+    2752.3
+   ],
+   [
+    2784.4,
+    2808.3
+   ],
+   [
+    2851.5,
+    2858.6
+   ]
+  ],
+  "fix": {
+   "CETJPT": "ChatGPT",
+   "sila": "situ",
+   "rumpan": "tuan puan",
+   "perempuan": "tuan puan"
+  }
+ },
+ {
+  "id": "k07-custom-instruction",
+  "hook": "Buat ChatGPT jadi [geng] anda",
+  "cta": "A",
+  "ranges": [
+   [
+    3155.6,
+    3161.6
+   ],
+   [
+    3166.3,
+    3187.2
+   ],
+   [
+    3212.2,
+    3221.3
+   ],
+   [
+    3248.1,
+    3278.4
+   ]
+  ],
+  "fix": {
+   "GBT": "",
+   "Cik": "ChatGPT",
+   "rail": "Ril",
+   "partial": "punch",
+   "line": "line",
+   "slag": "slang"
+  }
+ },
+ {
+  "id": "k08-memory-gemini",
+  "hook": "Tukar ke Gemini? Bawa [memory ChatGPT] sekali",
+  "cta": "B",
+  "ranges": [
+   [
+    3535.2,
+    3598.3
+   ],
+   [
+    3600.4,
+    3621.7
+   ],
+   [
+    3622.0,
+    3627.4
+   ]
+  ],
+  "fix": {
+   "kos": "coach",
+   "saling": "salin"
+  }
+ },
+ {
+  "id": "k09-english-partner",
+  "hook": "Malu cakap [English]? Berlatih dengan ChatGPT",
+  "cta": "C",
+  "ranges": [
+   [
+    4398.4,
+    4427.2
+   ],
+   [
+    4437.9,
+    4461.1
+   ],
+   [
+    4482.2,
+    4511.2
+   ],
+   [
+    4512.0,
+    4513.0
+   ]
+  ],
+  "fix": {
+   "mba": "tuan puan",
+   "koz": "coach",
+   "Belati": "Berlatih",
+   "Asap": "Rasa",
+   "pesen": "practice",
+   "sinta": "santai"
+  }
+ },
+ {
+  "id": "k10-formula-prompt",
+  "hook": "Formula prompt [RTCF] supaya ChatGPT lebih power",
+  "cta": "A",
+  "ranges": [
+   [
+    4603.1,
+    4613.8
+   ],
+   [
+    4697.2,
+    4700.1
+   ],
+   [
+    4707.9,
+    4733.3
+   ],
+   [
+    4737.6,
+    4743.1
+   ],
+   [
+    4753.5,
+    4767.5
+   ],
+   [
+    4771.0,
+    4786.1
+   ],
+   [
+    4802.4,
+    4813.5
+   ],
+   [
+    4827.6,
+    4839.5
+   ]
+  ],
+  "fix": {
+   "RTCFT": "RTCF",
+   "jaduan": "jadual",
+   "senbang": "sembang",
+   "tompan": "tuan puan",
+   "Lata": "",
+   "contact": "context"
+  }
+ },
+ {
+  "id": "k11-chatgpt-work",
+  "hook": "ChatGPT boleh [edit fail] dalam folder anda",
+  "cta": "B",
+  "ranges": [
+   [
+    5157.7,
+    5169.7
+   ],
+   [
+    5236.2,
+    5247.0
+   ],
+   [
+    5250.5,
+    5280.6
+   ],
+   [
+    5289.6,
+    5299.0
+   ],
+   [
+    5322.5,
+    5342.3
+   ]
+  ],
+  "fix": {
+   "GPT": "GPT",
+   "core": "",
+   "name": "rename"
   }
  }
 ]
