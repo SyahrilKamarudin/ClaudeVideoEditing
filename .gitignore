@@ -22,3 +22,5 @@ Klinik Bisnes/Edited/
 Klinik Bisnes/videos/*/assets/media/
 Klinik Bisnes/videos/*/assets/voice/*.mp3
 Klinik Bisnes/assets/voice/*.m4a
+Klinik Bisnes/videos/*/assets/
+**/.hyperframes/

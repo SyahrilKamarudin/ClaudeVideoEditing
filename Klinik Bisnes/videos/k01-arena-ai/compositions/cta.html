@@ -1,0 +1,49 @@
+<template>
+<style>
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Poppins',sans-serif;}
+.bg{position:absolute;inset:0;background:linear-gradient(170deg,#2B73B4 0%,#1F5A94 55%,#14213D 100%);}
+.ring1{position:absolute;width:1300px;height:1300px;left:-640px;top:-520px;border-radius:50%;border:80px solid rgba(30,200,225,0.10);}
+.ring2{position:absolute;width:900px;height:900px;left:560px;top:1340px;border-radius:50%;border:70px solid rgba(255,90,95,0.10);}
+.top{position:absolute;left:0;right:0;top:250px;display:flex;justify-content:center;align-items:center;gap:18px;}
+.top img{width:76px;height:72px;object-fit:contain;}
+.tag{background:#FF5A5F;color:#1C1A2E;font-weight:800;font-size:30px;letter-spacing:3px;padding:10px 28px;border-radius:40px;}
+.hook{position:absolute;left:110px;right:110px;top:360px;text-align:center;color:#F2F0EB;font-weight:800;font-size:76px;line-height:1.08;letter-spacing:-1px;}
+.hook .k{color:#7DEBFA;}
+.panel{position:absolute;left:40px;top:660px;width:1000px;border-radius:28px;overflow:hidden;border:6px solid #F2F0EB;box-shadow:0 30px 80px rgba(0,0,0,0.45);background:#000;}
+.panel video{display:block;width:1000px;height:620px;}
+.av{position:absolute;left:60px;top:1190px;width:190px;height:190px;border-radius:50%;border:7px solid #1EC8E1;object-fit:cover;box-shadow:0 14px 40px rgba(0,0,0,0.4);}
+.nm{position:absolute;left:265px;top:1255px;background:#F2F0EB;color:#2B73B4;font-weight:800;font-size:32px;padding:10px 26px;border-radius:34px;}
+.ft{position:absolute;left:0;right:0;top:1760px;text-align:center;color:rgba(242,240,235,0.7);font-weight:600;font-size:28px;letter-spacing:2px;}
+
+.ctitle{position:absolute;left:80px;right:80px;top:300px;text-align:center;}
+.ctitle .s{color:#7DEBFA;font-weight:800;font-size:44px;letter-spacing:4px;}
+.ctitle .h{color:#F2F0EB;font-weight:800;font-size:120px;line-height:1;letter-spacing:-2px;margin-top:10px;}
+.free{display:inline-block;margin-top:24px;background:#FF5A5F;color:#1C1A2E;font-weight:800;font-size:64px;padding:10px 46px;border-radius:60px;}
+.rows{position:absolute;left:110px;right:110px;top:760px;display:flex;flex-direction:column;gap:22px;}
+.row{display:flex;align-items:center;gap:30px;background:#F2F0EB;border-radius:30px;padding:26px 34px;opacity:0;}
+.row .n{width:76px;height:76px;border-radius:20px;background:#2B73B4;color:#F2F0EB;font-weight:800;font-size:40px;display:flex;align-items:center;justify-content:center;flex:none;}
+.row .a{color:#2B73B4;font-weight:800;font-size:44px;line-height:1.1;}
+.row .b{color:#1F5A94;font-size:30px;font-weight:600;margin-top:4px;}
+.bio{position:absolute;left:0;right:0;top:1290px;text-align:center;}
+.bio span{display:inline-block;background:#1EC8E1;color:#14213D;font-weight:800;font-size:58px;padding:16px 50px;border-radius:60px;box-shadow:0 16px 40px rgba(0,0,0,0.35);}
+.arrow{position:absolute;left:510px;top:1410px;width:60px;height:60px;opacity:0;}
+</style>
+<div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
+<div class="bg" data-layout-ignore><div class="ring1"></div><div class="ring2"></div></div>
+<div id="c-title" class="ctitle"><p class="s">JOM JOIN</p><p class="h">KLINIK BISNES</p><span id="c-free" class="free">PERCUMA</span></div>
+<div class="rows"><div id="c-r0" class="row"><div class="n">1</div><div><p class="a">SETIAP SELASA</p><p class="b">Klinik Bisnes mingguan</p></div></div><div id="c-r1" class="row"><div class="n">2</div><div><p class="a">9:00 - 10:30 MALAM</p><p class="b">Online, live bersama Coach Syahril</p></div></div><div id="c-r2" class="row"><div class="n">3</div><div><p class="a">JOIN GROUP WHATSAPP</p><p class="b">Link ada di bio</p></div></div></div>
+<div id="c-bio" class="bio"><span>LINK DI BIO</span></div>
+<svg id="c-arrow" class="arrow" viewBox="0 0 24 24"><path d="M12 4v14M5 12l7 7 7-7" stroke="#1EC8E1" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div id="c-ft" class="ft" data-layout-ignore>SPEEDOFIS99 ACADEMY</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#c-title",{opacity:0,y:-40},{opacity:1,y:0,duration:0.45,ease:"power3.out"},0);
+tl.fromTo("#c-free",{scale:0.4},{scale:1,duration:0.45,ease:"back.out(2.5)"},0.35);
+tl.fromTo("#c-r0",{opacity:0,x:-60},{opacity:1,x:0,duration:0.4,ease:"power3.out"},0.90);tl.fromTo("#c-r1",{opacity:0,x:-60},{opacity:1,x:0,duration:0.4,ease:"power3.out"},1.40);tl.fromTo("#c-r2",{opacity:0,x:-60},{opacity:1,x:0,duration:0.4,ease:"power3.out"},1.90);
+tl.fromTo("#c-bio",{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.4,ease:"back.out(2)"},2.6);
+tl.fromTo("#c-arrow",{opacity:0,y:0},{opacity:1,y:18,duration:0.45,yoyo:true,repeat:27,ease:"sine.inOut"},2.9);
+tl.set({}, {}, 15.16);
+window.__timelines["cta"] = tl;
+</script>
+</template>

@@ -1,0 +1,50 @@
+[
+ {
+  "id": "k01-arena-ai",
+  "hook": "Pening banyak sangat AI? Tengok [arena.ai] dulu",
+  "cta": "A",
+  "ranges": [
+   [
+    738.4,
+    751.1
+   ],
+   [
+    753.5,
+    757.2
+   ],
+   [
+    842.3,
+    873.4
+   ],
+   [
+    874.7,
+    900.8
+   ],
+   [
+    950.8,
+    958.4
+   ]
+  ],
+  "fix": {
+   "kos": "coach",
+   "Carbon": "",
+   "High": "",
+   "air": "",
+   "menda": "mendahului",
+   "hulu": "",
+   "Okey": "Okey"
+  },
+  "crops": {
+   "2": [
+    80,
+    60,
+    360
+   ],
+   "3": [
+    80,
+    60,
+    360
+   ]
+  }
+ }
+]
