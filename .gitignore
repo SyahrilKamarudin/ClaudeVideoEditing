@@ -16,3 +16,8 @@ Poket Bisnes/videos/*/assets/sfx/
 Poket Bisnes/assets/voice/raw/*.m4a
 Poket Bisnes/assets/voice/raw/*.wav
 __pycache__/
+Klinik Bisnes/assets/voice/*.mp3
+Klinik Bisnes/assets/img/
+Klinik Bisnes/Edited/
+Klinik Bisnes/videos/*/assets/media/
+Klinik Bisnes/videos/*/assets/voice/*.mp3
