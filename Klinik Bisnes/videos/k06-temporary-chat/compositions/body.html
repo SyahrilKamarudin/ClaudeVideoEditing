@@ -11,8 +11,9 @@
 .hook .k{color:#7DEBFA;}
 .panel{position:absolute;left:0;top:0;width:1080px;height:960px;overflow:hidden;background:#000;border-bottom:8px solid #1EC8E1;}
 .panel video{display:block;width:1080px;height:960px;}
-.av{position:absolute;left:60px;top:830px;width:190px;height:190px;border-radius:50%;border:7px solid #1EC8E1;object-fit:cover;box-shadow:0 14px 40px rgba(0,0,0,0.4);}
-.nm{position:absolute;left:265px;top:895px;background:#F2F0EB;color:#2B73B4;font-weight:800;font-size:32px;padding:10px 26px;border-radius:34px;}
+.av{position:absolute;left:60px;top:800px;width:220px;height:220px;border-radius:50%;border:7px solid #1EC8E1;overflow:hidden;background:#000;box-shadow:0 14px 40px rgba(0,0,0,0.4);}
+.av video{display:block;width:100%;height:100%;object-fit:cover;}
+.nm{position:absolute;left:295px;top:880px;background:#F2F0EB;color:#2B73B4;font-weight:800;font-size:32px;padding:10px 26px;border-radius:34px;}
 .ft{position:absolute;left:0;right:0;top:1760px;text-align:center;color:rgba(242,240,235,0.7);font-weight:600;font-size:28px;letter-spacing:2px;}
 </style>
 <div id="root" data-composition-id="body" data-width="1080" data-height="1920">
@@ -20,7 +21,7 @@
 <div id="b-top" class="top"><img src="assets/media/logo.png" alt="Speedofis99"><span class="tag">KELAS KLINIK BISNES</span></div>
 <div id="b-hook" class="hook">Nak tanya benda peribadi? Guna <span class="k">Temporary Chat</span></div>
 <div id="b-panel" class="panel"><video id="b-vid" class="clip" src="assets/media/panel.mp4" data-start="0" data-duration="77.49" data-track-index="1" muted playsinline></video></div>
-<img id="b-av" class="av" src="assets/media/avatar.png" alt="Coach Syahril">
+<div id="b-av" class="av"><video id="b-face" class="clip" src="assets/media/face.mp4" data-start="0" data-duration="77.49" data-track-index="2" muted playsinline></video></div>
 <div id="b-nm" class="nm">Coach Syahril</div>
 <div id="b-ft" class="ft" data-layout-ignore>SPEEDOFIS99 ACADEMY</div>
 </div>
@@ -30,7 +31,6 @@ tl.fromTo("#b-hook",{opacity:1,scale:0.94},{opacity:1,scale:1,duration:0.4,ease:
 tl.fromTo("#b-panel",{opacity:1},{opacity:1,duration:0.1},0);
 tl.fromTo("#b-av",{opacity:0,scale:0.5},{opacity:1,scale:1,duration:0.4,ease:"back.out(2)"},0.4);
 tl.fromTo("#b-nm",{opacity:0,x:-30},{opacity:1,x:0,duration:0.35,ease:"power3.out"},0.55);
-tl.to("#b-av",{scale:1.05,duration:0.6,yoyo:true,repeat:127,ease:"sine.inOut"},1.0);
 tl.set({}, {}, 77.49);
 window.__timelines["body"] = tl;
 </script>
