@@ -145,19 +145,25 @@ def build_media(clip, p, out):
     media, voice = out / "assets/media", out / "assets/voice"
     media.mkdir(parents=True, exist_ok=True)
     voice.mkdir(parents=True, exist_ok=True)
-    # screen panel: concat the kept ranges, crop the share area, upscale, light sharpen
-    # each range may carry its own crop [x, y, w] (h follows the 1000x620 panel); default = share area minus edges
-    crops = clip.get("crops", {})
-    fl, n = [], len(p["parts"])
+    # screen panel: full shared content (Zoom sidebar, browser bar, Zoom captions and the webcam tile trimmed off),
+    # fitted to the panel width over a blurred, darkened copy of itself; face: Ril's live webcam tile for the circle
+    x, y, cw, ch = clip.get("crop", [134, 62, 466, 242])
+    fh = round(PW * ch / cw / 2) * 2
+    fx, fy, fs = clip.get("face", [554, 0, 54])
+    fl, ff, n = [], [], len(p["parts"])
     for k, (a, b, _) in enumerate(p["parts"]):
-        x, y, cw = crops.get(str(k), clip.get("crop", [105, 28, 320]))
-        ch = round(cw * PH / PW)
         hold = f",tpad=stop_mode=clone:stop_duration={GAP}" if k < n - 1 else ""
-        fl.append(f"[0:v]trim={a}:{b},setpts=PTS-STARTPTS,crop={cw}:{ch}:{x}:{y},scale={PW}:{PH}:flags=lanczos,setsar=1,unsharp=5:5:0.7,fps=30{hold}[v{k}]")
+        fl.append(f"[0:v]trim={a}:{b},setpts=PTS-STARTPTS,crop={cw}:{ch}:{x}:{y},setsar=1,fps=30{hold}[v{k}]")
+        ff.append(f"[0:v]trim={a}:{b},setpts=PTS-STARTPTS,crop={fs}:{fs}:{fx}:{fy},scale=240:240:flags=lanczos,setsar=1,unsharp=5:5:0.8,eq=saturation=1.1:contrast=1.04,fps=30{hold}[f{k}]")
     seq = "".join(f"[v{k}]" for k in range(n))
-    fl.append(f"{seq}concat=n={n}:v=1:a=0,tpad=stop_mode=clone:stop_duration=30[o]")
-    sh("ffmpeg", "-v", "error", "-y", "-i", SRC, "-filter_complex", ";".join(fl), "-map", "[o]", "-t", str(p["total"]),
-       "-c:v", "libx264", "-crf", "19", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(media / "panel.mp4"))
+    fl.append(f"{seq}concat=n={n}:v=1:a=0,tpad=stop_mode=clone:stop_duration=30,split[s1][s2]")
+    fl.append(f"[s1]scale=-2:{PH},crop={PW}:{PH},boxblur=24:2,eq=brightness=-0.22:saturation=0.8[bg]")
+    fl.append(f"[s2]scale={PW}:{fh}:flags=lanczos,unsharp=5:5:0.6[fg]")
+    fl.append(f"[bg][fg]overlay=0:{(PH - fh) // 2 - 40}[o]")
+    enc = ["-c:v", "libx264", "-crf", "19", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-movflags", "+faststart"]
+    sh("ffmpeg", "-v", "error", "-y", "-i", SRC, "-filter_complex", ";".join(fl), "-map", "[o]", "-t", str(p["total"]), *enc, str(media / "panel.mp4"))
+    ff.append("".join(f"[f{k}]" for k in range(n)) + f"concat=n={n}:v=1:a=0[o]")
+    sh("ffmpeg", "-v", "error", "-y", "-i", SRC, "-filter_complex", ";".join(ff), "-map", "[o]", *enc, str(media / "face.mp4"))
     # audio: class ranges + CTA take
     ins = ["-i", SRC, "-i", str(ROOT / "assets/voice" / p["cta_file"])]
     fa = []
@@ -190,8 +196,9 @@ BASE_CSS = f"""
 .hook .k{{color:#7DEBFA;}}
 .panel{{position:absolute;left:0;top:0;width:1080px;height:960px;overflow:hidden;background:#000;border-bottom:8px solid {CYAN};}}
 .panel video{{display:block;width:1080px;height:960px;}}
-.av{{position:absolute;left:60px;top:830px;width:190px;height:190px;border-radius:50%;border:7px solid {CYAN};object-fit:cover;box-shadow:0 14px 40px rgba(0,0,0,0.4);}}
-.nm{{position:absolute;left:265px;top:895px;background:{CREAM};color:{BLUE};font-weight:800;font-size:32px;padding:10px 26px;border-radius:34px;}}
+.av{{position:absolute;left:60px;top:800px;width:220px;height:220px;border-radius:50%;border:7px solid {CYAN};overflow:hidden;background:#000;box-shadow:0 14px 40px rgba(0,0,0,0.4);}}
+.av video{{display:block;width:100%;height:100%;object-fit:cover;}}
+.nm{{position:absolute;left:295px;top:880px;background:{CREAM};color:{BLUE};font-weight:800;font-size:32px;padding:10px 26px;border-radius:34px;}}
 .ft{{position:absolute;left:0;right:0;top:1760px;text-align:center;color:rgba(242,240,235,0.7);font-weight:600;font-size:28px;letter-spacing:2px;}}
 """
 
@@ -207,7 +214,7 @@ def body_comp(clip, p):
 <div id="b-top" class="top"><img src="assets/media/logo.png" alt="Speedofis99"><span class="tag">KELAS KLINIK BISNES</span></div>
 <div id="b-hook" class="hook">{hook_html}</div>
 <div id="b-panel" class="panel"><video id="b-vid" class="clip" src="assets/media/panel.mp4" data-start="0" data-duration="{dur}" data-track-index="1" muted playsinline></video></div>
-<img id="b-av" class="av" src="assets/media/avatar.png" alt="Coach Syahril">
+<div id="b-av" class="av"><video id="b-face" class="clip" src="assets/media/face.mp4" data-start="0" data-duration="{dur}" data-track-index="2" muted playsinline></video></div>
 <div id="b-nm" class="nm">Coach Syahril</div>
 <div id="b-ft" class="ft" data-layout-ignore>SPEEDOFIS99 ACADEMY</div>
 </div>
@@ -217,7 +224,6 @@ tl.fromTo("#b-hook",{{opacity:1,scale:0.94}},{{opacity:1,scale:1,duration:0.4,ea
 tl.fromTo("#b-panel",{{opacity:1}},{{opacity:1,duration:0.1}},0);
 tl.fromTo("#b-av",{{opacity:0,scale:0.5}},{{opacity:1,scale:1,duration:0.4,ease:"back.out(2)"}},0.4);
 tl.fromTo("#b-nm",{{opacity:0,x:-30}},{{opacity:1,x:0,duration:0.35,ease:"power3.out"}},0.55);
-tl.to("#b-av",{{scale:1.05,duration:0.6,yoyo:true,repeat:{max(1, int(dur / 1.2)) * 2 - 1},ease:"sine.inOut"}},1.0);
 tl.set({{}}, {{}}, {dur});
 window.__timelines["body"] = tl;
 </script>
