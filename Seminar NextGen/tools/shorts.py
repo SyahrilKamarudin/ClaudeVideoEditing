@@ -18,7 +18,10 @@ GAP = 0.15
 VY, VS = 460, 1080           # video square: top y, size
 CROP = [0, 0, 360]           # default square crop of the 360x640 source (speaker + slide; table cut off)
 # B-roll: hall atmosphere from the opening of the recording + slide close-ups at the same moment
-HALL = [(0.3, [0, 110, 360]), (5.0, [0, 40, 360]), (11.0, [0, 40, 360]), (17.5, [0, 40, 360]), (23.0, [0, 40, 360])]
+# (file or None for the talk video, start, crop or None for a ready 1080x1080 clip)
+HALL = [("assets/broll/hall.mp4", 0.0, None), (None, 0.3, [0, 110, 360]), (None, 5.0, [0, 40, 360]),
+        ("assets/broll/hall.mp4", 0.6, None), (None, 17.5, [0, 40, 360])]
+GROUP = ("assets/broll/group.mp4", 0.0, None)
 SLIDE_CROP = [125, 0, 235]
 BR_DUR, BR_EVERY = 2.4, 11.0
 CYAN, YEL = "&H00E1C81E", "&H000AD6FF"   # ASS BGR
@@ -120,20 +123,20 @@ def src_time(parts, t):
 
 
 def broll_plan(clip, parts, total):
-    """[(t_in_short, src_start, crop)]; alternate hall shots and slide close-ups every ~11 s."""
-    if "broll" in clip:
-        return [tuple(x) for x in clip["broll"]]
+    """[(t_in_short, file, src_start, crop, dur)]: hall shots and slide close-ups every ~11 s, group photo under the CTA."""
     out, t, k, h = [], 7.0, 0, clip.get("hall_offset", 0)
     while t + BR_DUR < total - 5.0:
         if k % 2 == 0:
-            st, cr = HALL[(h + k // 2) % len(HALL)]
-            out.append((t, st, cr))
+            f, st, cr = HALL[(h + k // 2) % len(HALL)]
+            out.append((t, f, st, cr, BR_DUR))
         else:
             st = src_time(parts, t)
             if st is not None and src_time(parts, t + BR_DUR) is not None:
-                out.append((t, st, SLIDE_CROP))
+                out.append((t, None, st, SLIDE_CROP, BR_DUR))
         t += BR_EVERY
         k += 1
+    f, st, cr = GROUP
+    out.append((total - 3.0, f, st, cr, 3.0))
     return out
 
 
@@ -156,11 +159,15 @@ def build(clip):
     br = broll_plan(clip, parts, total)
     ins = []
     cur = "fg0"
-    for i, (t, st, (bx, by, bs)) in enumerate(br):
-        ins += ["-ss", f"{st:.2f}", "-t", f"{BR_DUR + 0.1:.2f}", "-i", SRC]
-        fl.append(f"[{i + 1}:v]crop={bs}:{bs}:{bx}:{by},setsar=1,fps=30,hqdn3d=2:2:4:4,scale={VS}:{VS}:flags=lanczos,unsharp=5:5:0.8,"
-                  f"eq=contrast=1.04:saturation=1.08,setpts=PTS-STARTPTS+{t:.2f}/TB[b{i}]")
-        fl.append(f"[{cur}][b{i}]overlay=0:0:enable='between(t,{t:.2f},{t + BR_DUR:.2f})':eof_action=pass[f{i}]")
+    for i, (t, f, st, cr, d) in enumerate(br):
+        ins += ["-ss", f"{st:.2f}", "-t", f"{d + 0.1:.2f}", "-i", str(ROOT / f) if f else SRC]
+        if cr:
+            bx, by, bs = cr
+            pre = f"crop={bs}:{bs}:{bx}:{by},setsar=1,fps=30,hqdn3d=2:2:4:4,scale={VS}:{VS}:flags=lanczos,unsharp=5:5:0.8,eq=contrast=1.04:saturation=1.08"
+        else:
+            pre = f"scale={VS}:{VS},setsar=1,fps=30"
+        fl.append(f"[{i + 1}:v]{pre},setpts=PTS-STARTPTS+{t:.2f}/TB[b{i}]")
+        fl.append(f"[{cur}][b{i}]overlay=0:0:enable='between(t,{t:.2f},{t + d:.2f})':eof_action=pass[f{i}]")
         cur = f"f{i}"
     fl.append(f"[{cur}]null[fg]")
     with tempfile.NamedTemporaryFile("w", suffix=".ass", delete=False) as f:
