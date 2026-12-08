@@ -1,0 +1,247 @@
+[
+ {
+  "id": "s01-sibuk-kalah-yb",
+  "hook": "Sibuk [kalah YB],|tapi bisnes rugi?",
+  "ranges": [
+   [
+    438.3,
+    490.0
+   ],
+   [
+    493.7,
+    516.6
+   ]
+  ],
+  "slides": [
+   "p03"
+  ]
+ },
+ {
+  "id": "s02-tahu-tapi-tak-buat",
+  "hook": "Tahu [live] naikkan sales,|tapi tak buat?",
+  "ranges": [
+   [
+    336.4,
+    342.9
+   ],
+   [
+    347.8,
+    404.3
+   ]
+  ],
+  "hall_offset": 1
+ },
+ {
+  "id": "s03-objektif-2027",
+  "hook": "Cara set [objektif] 2027|yang betul",
+  "ranges": [
+   [
+    792.3,
+    877.2
+   ],
+   [
+    931.6,
+    962.6
+   ]
+  ],
+  "hall_offset": 2,
+  "fix": {
+   "bertawliah": "bertauliah",
+   "dicapal": "dicapai",
+   "Are": "R",
+   "Specifik": "Specific"
+  },
+  "slides": [
+   "p07",
+   "p10"
+  ]
+ },
+ {
+  "id": "s04-revenue-stream",
+  "hook": "1 kepakaran,|[banyak sumber] duit",
+  "ranges": [
+   [
+    1016.0,
+    1031.8
+   ],
+   [
+    1054.8,
+    1113.3
+   ],
+   [
+    1150.1,
+    1183.1
+   ]
+  ],
+  "hall_offset": 3,
+  "fix": {
+   "tray": "training",
+   "Yaitu": "Iaitu"
+  },
+  "slides": [
+   "p13"
+  ]
+ },
+ {
+  "id": "s05-kedai-makan-catering",
+  "hook": "Buka kedai makan?|Kenapa tak buat [catering]?",
+  "ranges": [
+   [
+    1184.3,
+    1245.6
+   ]
+  ],
+  "hall_offset": 4,
+  "slides": [
+   "p13"
+  ]
+ },
+ {
+  "id": "s06-fokus-strategi-pqo",
+  "hook": "Jangan buat|[semua strategi]",
+  "ranges": [
+   [
+    1453.6,
+    1456.7
+   ],
+   [
+    1467.6,
+    1476.2
+   ],
+   [
+    1480.6,
+    1562.4
+   ]
+  ],
+  "fix": {
+   "Berchert": "Brendon",
+   "Brandon": "Burchard",
+   "jutaan": "jutawan",
+   "puluhan": "puluhan"
+  },
+  "slides": [
+   "p15"
+  ]
+ },
+ {
+  "id": "s07-affiliate-9-ke-300",
+  "hook": "Dari [9 orang]|jadi 300 orang sekelas",
+  "ranges": [
+   [
+    1641.3,
+    1728.9
+   ],
+   [
+    1740.0,
+    1750.0
+   ]
+  ],
+  "hall_offset": 1,
+  "fix": {
+   "partisit": "peserta",
+   "dombat": "tuan puan"
+  },
+  "slides": [
+   "p15"
+  ]
+ },
+ {
+  "id": "s08-tender-tiktok-live",
+  "hook": "Target market jelas,|tapi [marketing salah]",
+  "ranges": [
+   [
+    2051.1,
+    2084.9
+   ],
+   [
+    2085.9,
+    2159.2
+   ]
+  ],
+  "hall_offset": 2,
+  "fix": {
+   "koci": "coachee",
+   "kos": "coach",
+   "pia": "",
+   "pros": "approach",
+   "pembidah": "pembida"
+  },
+  "slides": [
+   "p20"
+  ]
+ },
+ {
+  "id": "s09-view-20-30",
+  "hook": "Posting dapat [20 view]?|Ini sebabnya",
+  "ranges": [
+   [
+    2191.2,
+    2207.5
+   ],
+   [
+    2210.6,
+    2244.0
+   ],
+   [
+    2253.3,
+    2258.0
+   ],
+   [
+    2271.8,
+    2298.4
+   ],
+   [
+    2301.2,
+    2308.0
+   ],
+   [
+    2309.4,
+    2318.4
+   ]
+  ],
+  "hall_offset": 3,
+  "slides": [
+   "p20"
+  ]
+ },
+ {
+  "id": "s10-algoritma-recent-engagement",
+  "hook": "Rahsia algoritma TikTok:|[Recent Engagement]",
+  "ranges": [
+   [
+    2330.5,
+    2337.3
+   ],
+   [
+    2341.9,
+    2393.6
+   ]
+  ],
+  "hall_offset": 4,
+  "slides": [
+   "p20"
+  ]
+ },
+ {
+  "id": "s11-chief-everything-officer",
+  "hook": "Anda CEO?|[Chief Everything Officer]",
+  "ranges": [
+   [
+    2457.5,
+    2512.9
+   ],
+   [
+    2570.0,
+    2629.4
+   ]
+  ],
+  "fix": {
+   "gambor": "gambar",
+   "plus": "post"
+  },
+  "slides": [
+   "p21",
+   "p25"
+  ]
+ }
+]

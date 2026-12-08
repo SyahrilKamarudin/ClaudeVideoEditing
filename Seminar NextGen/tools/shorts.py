@@ -27,7 +27,9 @@ BR_DUR, BR_EVERY = 2.4, 11.0
 CYAN, YEL = "&H00E1C81E", "&H000AD6FF"   # ASS BGR
 CTA_TEXT = r"Nak belajar lagi? Join {\c" + CYAN + r"}Klinik Bisnes PERCUMA{\c&H00FFFFFF}\NLink di bio"
 
-FIX = [(r"\bbisnis\b", "bisnes"), (r"\bBisnis\b", "Bisnes"), (r"\bokay\b", "okey"), (r"\bOkay\b", "Okey"),
+FIX = [(r"\b[Cc]et ?G[BP]T\b", "ChatGPT"), (r"\b[Aa]ffinate\b", "affiliate"), (r"\bSemilan\b", "Sembilan"), (r"\bMDAG\b", "MDEC"),
+       (r"\bBik\b", "beg"), (r"\balgoritm\b", "algoritma"), (r"\boutsoft\b", "outsource"), (r"\b[Nn]omor\b", "nombor"), (r"\bYaitu\b", "Iaitu"),
+       (r"\bbusiness\b", "bisnes"), (r"\bBusiness\b", "Bisnes"), (r"\bbisnis\b", "bisnes"), (r"\bTuan-[Tt]uan\b", "tuan-tuan"), (r"\bTuan-[Pp]uan\b", "tuan-puan"), (r"\bBisnis\b", "Bisnes"), (r"\bokay\b", "okey"), (r"\bOkay\b", "Okey"),
        (r"\bAI\b", "AI"), (r"\bkos\b", "Coach"), (r"\bnomor\b", "nombor")]
 
 
@@ -38,7 +40,13 @@ def sh(*a):
 def words_in(clip):
     allw = [w for s in json.load(open(WORDS_JSON)) for w in s["words"]]
     t, parts, ws = 0.0, [], []
-    for k, (a, b) in enumerate(clip["ranges"]):
+    snapped = []
+    for a, b in clip["ranges"]:  # snap cut points to the spoken words
+        inside = [w for w in allw if w["s"] >= a - 0.3 and w["e"] <= b + 0.3]
+        if inside:
+            a, b = max(a - 0.3, inside[0]["s"] - 0.12), min(b + 0.3, inside[-1]["e"] + 0.18)
+        snapped.append((round(a, 2), round(b, 2)))
+    for k, (a, b) in enumerate(snapped):
         if k:
             t += GAP
         parts.append((a, b, t))
@@ -47,6 +55,16 @@ def words_in(clip):
                 ws.append({"w": w["w"], "s": t + w["s"] - a, "e": t + min(w["e"], b) - a})
         t += b - a
     fixes = clip.get("fix", {})
+    TUAN = {"umpan", "perempuan", "dombat", "dompuan", "komban", "obat", "rombohan"}
+    tmp = []
+    for w in ws:  # "toh umpan" / "toh perempuan" -> tuan puan
+        core = re.sub(r"[.,?!]+$", "", w["w"])
+        if core.lower() in TUAN and core not in fixes:
+            if tmp and tmp[-1]["w"].lower() in ("toh", "tuan", "tu"):
+                tmp.pop()
+            w = dict(w, w="tuan puan" + w["w"][len(core):])
+        tmp.append(w)
+    ws = [w for w in tmp if w["w"].lower() != "toh"]
     out = []
     for w in ws:
         tx = w["w"]
@@ -59,6 +77,21 @@ def words_in(clip):
         tx = (core + tail).strip()
         if re.sub(r"[.,?!\s]", "", tx) and not re.match(r"^(h+a+h*|erm|emm|aa)[.,?!]*$", tx, re.I):
             out.append(dict(w, w=tx))
+    merged = []
+    for w in out:  # "kadang" + "-kadang" -> "kadang-kadang"
+        if merged and w["w"].startswith("-"):
+            merged[-1] = dict(merged[-1], w=merged[-1]["w"] + w["w"], e=w["e"])
+        else:
+            merged.append(w)
+    out = merged
+    KEEP = {"I", "AI", "TikTok", "ChatGPT", "Facebook", "Google", "Coach", "Syahril", "Malaysia", "MDEC", "Brendon", "Burchard", "PQO",
+            "Prolific", "Quality", "Output", "Revenue", "Stream", "Recent", "Engagement", "Chief", "Everything", "Officer", "CEO", "YB",
+            "Kelantan", "Terengganu", "Petronas", "December", "SMART", "Specific", "Measurable", "Achievable", "Time"}
+    for i, w in enumerate(out):  # Whisper capitalises every segment start: lower-case mid-sentence words
+        prev = out[i - 1]["w"] if i else "."
+        core = re.sub(r"[.,?!]+$", "", w["w"])
+        if i and not re.search(r"[.?!]$", prev) and core not in KEEP and re.match(r"^[A-Z][a-z\-]+$", core):
+            w["w"] = w["w"][:1].lower() + w["w"][1:]
     if out:
         out[0]["w"] = out[0]["w"][:1].upper() + out[0]["w"][1:]
     return parts, out, round(t + 0.4, 2)
@@ -129,6 +162,9 @@ def broll_plan(clip, parts, total):
         if k % 2 == 0:
             f, st, cr = HALL[(h + k // 2) % len(HALL)]
             out.append((t, f, st, cr, BR_DUR))
+        elif clip.get("slides"):
+            sl = clip["slides"][(k // 2) % len(clip["slides"])]
+            out.append((t, f"assets/broll/slides/{sl}.mp4", 0.0, None, 3.0))
         else:
             st = src_time(parts, t)
             if st is not None and src_time(parts, t + BR_DUR) is not None:
