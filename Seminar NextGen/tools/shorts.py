@@ -17,6 +17,10 @@ W, H = 1080, 1920
 GAP = 0.15
 VY, VS = 460, 1080           # video square: top y, size
 CROP = [0, 0, 360]           # default square crop of the 360x640 source (speaker + slide; table cut off)
+# B-roll: hall atmosphere from the opening of the recording + slide close-ups at the same moment
+HALL = [(0.3, [0, 110, 360]), (5.0, [0, 40, 360]), (11.0, [0, 40, 360]), (17.5, [0, 40, 360]), (23.0, [0, 40, 360])]
+SLIDE_CROP = [125, 0, 235]
+BR_DUR, BR_EVERY = 2.4, 11.0
 CYAN, YEL = "&H00E1C81E", "&H000AD6FF"   # ASS BGR
 CTA_TEXT = r"Nak belajar lagi? Join {\c" + CYAN + r"}Klinik Bisnes PERCUMA{\c&H00FFFFFF}\NLink di bio"
 
@@ -108,6 +112,31 @@ def ass_file(clip, ws, total):
     return "\n".join(L) + "\n"
 
 
+def src_time(parts, t):
+    for a, b, at in parts:
+        if at <= t < at + (b - a):
+            return a + t - at
+    return None
+
+
+def broll_plan(clip, parts, total):
+    """[(t_in_short, src_start, crop)]; alternate hall shots and slide close-ups every ~11 s."""
+    if "broll" in clip:
+        return [tuple(x) for x in clip["broll"]]
+    out, t, k, h = [], 7.0, 0, clip.get("hall_offset", 0)
+    while t + BR_DUR < total - 5.0:
+        if k % 2 == 0:
+            st, cr = HALL[(h + k // 2) % len(HALL)]
+            out.append((t, st, cr))
+        else:
+            st = src_time(parts, t)
+            if st is not None and src_time(parts, t + BR_DUR) is not None:
+                out.append((t, st, SLIDE_CROP))
+        t += BR_EVERY
+        k += 1
+    return out
+
+
 def build(clip):
     parts, ws, total = words_in(clip)
     out = ROOT / "Edited" / f"{clip['id']}.mp4"
@@ -123,17 +152,27 @@ def build(clip):
     fl.append("".join(f"[v{k}][a{k}]" for k in range(n)) + f"concat=n={n}:v=1:a=1[cv][ca]")
     fl.append("[cv]split[s1][s2]")
     fl.append(f"[s1]scale={H}:{H},crop={W}:{H},boxblur=30:2,eq=brightness=-0.28:saturation=0.85[bg]")
-    fl.append(f"[s2]hqdn3d=2:2:4:4,scale={VS}:{VS}:flags=lanczos,unsharp=5:5:0.8,eq=contrast=1.04:saturation=1.08[fg]")
+    fl.append(f"[s2]hqdn3d=2:2:4:4,scale={VS}:{VS}:flags=lanczos,unsharp=5:5:0.8,eq=contrast=1.04:saturation=1.08[fg0]")
+    br = broll_plan(clip, parts, total)
+    ins = []
+    cur = "fg0"
+    for i, (t, st, (bx, by, bs)) in enumerate(br):
+        ins += ["-ss", f"{st:.2f}", "-t", f"{BR_DUR + 0.1:.2f}", "-i", SRC]
+        fl.append(f"[{i + 1}:v]crop={bs}:{bs}:{bx}:{by},setsar=1,fps=30,hqdn3d=2:2:4:4,scale={VS}:{VS}:flags=lanczos,unsharp=5:5:0.8,"
+                  f"eq=contrast=1.04:saturation=1.08,setpts=PTS-STARTPTS+{t:.2f}/TB[b{i}]")
+        fl.append(f"[{cur}][b{i}]overlay=0:0:enable='between(t,{t:.2f},{t + BR_DUR:.2f})':eof_action=pass[f{i}]")
+        cur = f"f{i}"
+    fl.append(f"[{cur}]null[fg]")
     with tempfile.NamedTemporaryFile("w", suffix=".ass", delete=False) as f:
         f.write(ass_file(clip, ws, total))
         assp = f.name
     fl.append(f"[bg][fg]overlay=0:{VY},ass='{assp}':fontsdir='{FONTS}'[vo]")
     fl.append("[ca]highpass=f=90,afftdn=nf=-25,acompressor=threshold=-20dB:ratio=3:attack=10:release=150,loudnorm=I=-14:TP=-1.5:LRA=11[ao]")
-    sh("ffmpeg", "-v", "error", "-y", "-i", SRC, "-filter_complex", ";".join(fl), "-map", "[vo]", "-map", "[ao]", "-t", str(total),
+    sh("ffmpeg", "-v", "error", "-y", "-i", SRC, *ins, "-filter_complex", ";".join(fl), "-map", "[vo]", "-map", "[ao]", "-t", str(total),
        "-c:v", "libx264", "-crf", "20", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
        "-movflags", "+faststart", str(out))
     os.unlink(assp)
-    print(clip["id"], total, "s", len(ws), "words")
+    print(clip["id"], total, "s", len(ws), "words", len(br), "b-roll")
 
 
 def main():
