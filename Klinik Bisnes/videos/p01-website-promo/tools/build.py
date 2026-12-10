@@ -92,7 +92,9 @@ def words():
         if core in FIX:
             core = FIX[core]
         t = core + tail
-        if t.strip(".,?! "):
+        if out and t.startswith("-"):
+            out[-1] = dict(out[-1], w=out[-1]["w"] + t, e=w["e"])
+        elif t.strip(".,?! "):
             out.append({"w": t, "s": w["s"], "e": w["e"]})
     return out
 
