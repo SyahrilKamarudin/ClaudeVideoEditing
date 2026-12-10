@@ -20,13 +20,13 @@ PIP = (60, 470, 860)  # face crop x, y, size in the 1080x1920 face video
 BROLL = [
     (11.9, 16.3, "gflow", 30.0),
     (16.3, 21.5, "gflow", 0.0),
-    (21.5, 27.5, "gflow", 20.5),
+    (21.5, 27.5, "gflow", 3.6),
     (27.5, 33.4, "gflow", 44.0),
     (33.4, 39.6, "gflow", 34.3),
     (50.9, 57.1, "flow", 3.0),
     (57.1, 64.0, "flow", 9.0),
-    (64.0, 70.6, "flow", 27.0),
-    (70.6, 75.7, "flow", 36.0),
+    (64.0, 70.6, "flow", 29.0),
+    (70.6, 75.7, "flow", 43.0),
 ]
 # headlines: (start, end, line1, line2) ; [word] = cyan
 HEAD = [
@@ -71,8 +71,8 @@ def media():
     v.mkdir(exist_ok=True)
     sh("ffmpeg", "-v", "error", "-y", "-i", str(SRC / "face.mp4"), "-i", str(m / "music.mp3"), "-filter_complex",
        f"[0:a]atrim=0:{TOTAL},highpass=f=90,afftdn=nf=-25,acompressor=threshold=-20dB:ratio=3:attack=10:release=150,loudnorm=I=-15:TP=-2:LRA=11[v];"
-       f"[1:a]atrim=0:{TOTAL},loudnorm=I=-33:TP=-10,afade=t=in:d=1,afade=t=out:st={TOTAL - 2}:d=2[mu];"
-       f"[v][mu]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[o]",
+       f"[1:a]atrim=0:{TOTAL},loudnorm=I=-33:TP=-9,afade=t=in:d=1,afade=t=out:st={TOTAL - 2}:d=2[mu];"
+       f"[v][mu]amix=inputs=2:normalize=0:duration=longest,loudnorm=I=-14:TP=-1.5:LRA=11,apad=whole_dur={TOTAL},atrim=0:{TOTAL}[o]",
        "-map", "[o]", "-ar", "44100", "-b:a", "192k", str(v / "mix.mp3"))
     sfx = ROOT / "assets/sfx"
     sfx.mkdir(exist_ok=True)
@@ -116,7 +116,7 @@ def hl(t):
 def overlay_comp():
     body, js = [], []
     for i, (a, b, l1, l2) in enumerate(HEAD):
-        body.append(f'<div id="h{i}" class="clip hd" data-start="{a}" data-duration="{b - a:.2f}"><div id="h{i}a" class="l1">{hl(l1)}</div><div id="h{i}b" class="l2">{hl(l2)}</div></div>')
+        body.append(f'<div id="h{i}" class="clip hd" data-start="{a}" data-duration="{b - a:.2f}"><div class="hbox"><div id="h{i}a" class="l1">{hl(l1)}</div><div id="h{i}b" class="l2">{hl(l2)}</div></div></div>')
         js.append(f'tl.fromTo("#h{i}a",{{opacity:0,y:-20}},{{opacity:1,y:0,duration:0.3,ease:"power3.out"}},{a:.2f});')
         js.append(f'tl.fromTo("#h{i}b",{{opacity:0,scale:0.8}},{{opacity:1,scale:1,duration:0.35,ease:"back.out(2)"}},{a + 0.12:.2f});')
     for i, (a, b, tag) in enumerate(POSTER):
@@ -131,17 +131,19 @@ def overlay_comp():
             js.append(f'tl.fromTo("#p1arr",{{y:0}},{{y:18,duration:0.45,yoyo:true,repeat:9,ease:"sine.inOut"}},{a + 0.9:.2f});')
     for i, (a, b, *_ ) in enumerate(BROLL):
         js.append(f'tl.fromTo("#pp{i}",{{opacity:0,scale:0.5}},{{opacity:1,scale:1,duration:0.35,ease:"back.out(2)"}},{a + 0.05:.2f});')
-    pips = "".join(f'<div id="pp{i}" class="clip pip" data-start="{a}" data-duration="{b - a:.2f}"><video id="pv{i}" class="clip" src="assets/media/pip{i}.mp4" '
+        js.append(f'tl.to("#pp{i}",{{opacity:0,duration:0.12}},{b - 0.12:.2f});')
+    pips = "".join(f'<div id="pp{i}" class="pip"><video id="pv{i}" class="clip" src="assets/media/pip{i}.mp4" '
                    f'data-start="{a}" data-duration="{b - a:.2f}" data-track-index="5" muted playsinline></video></div>' for i, (a, b, *_) in enumerate(BROLL))
     return f"""<template>
 <style>
 #root{{position:absolute;inset:0;font-family:'Poppins',sans-serif;}}
 .hd{{position:absolute;left:60px;right:60px;top:230px;text-align:center;z-index:6;}}
 .l1{{color:#fff;font-weight:700;font-size:58px;line-height:1.15;text-shadow:0 4px 18px rgba(0,0,0,0.75),0 0 3px rgba(0,0,0,0.9);}}
-.l2{{color:#fff;font-weight:800;font-size:92px;line-height:1.08;letter-spacing:-1px;text-shadow:0 6px 22px rgba(0,0,0,0.75),0 0 3px rgba(0,0,0,0.9);}}
+.l2{{color:#fff;font-weight:800;font-size:84px;line-height:1.08;letter-spacing:-1px;text-shadow:0 6px 22px rgba(0,0,0,0.75),0 0 3px rgba(0,0,0,0.9);}}
 .k{{color:#7DEBFA;}}
+.hbox{{display:inline-block;background:rgba(20,33,61,0.80);padding:18px 40px 22px;border-radius:30px;box-shadow:0 14px 40px rgba(0,0,0,0.35);}}
 .pip{{position:absolute;left:720px;top:1110px;width:320px;height:320px;border-radius:50%;overflow:hidden;border:8px solid {CYAN};
-  box-shadow:0 16px 40px rgba(0,0,0,0.5);background:#000;z-index:7;}}
+  box-shadow:0 16px 40px rgba(0,0,0,0.5);background:#000;z-index:7;opacity:0;}}
 .pip video{{display:block;width:100%;height:100%;object-fit:cover;}}
 .pwrap{{position:absolute;inset:0;z-index:8;}}
 .dim{{position:absolute;inset:0;background:rgba(10,18,36,0.72);}}
